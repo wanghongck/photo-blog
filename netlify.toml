@@ -1,1 +1,2 @@
-
+[build]
+  image = "focal"  # "focal" 即 Ubuntu 20.04

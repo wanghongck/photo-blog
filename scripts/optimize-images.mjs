@@ -27,7 +27,7 @@ async function main() {
     }
 
     const slug = photo.slug;
-    const image = sharp(srcPath);
+    const image = sharp(srcPath, { format: 'jpeg' });
 
     // LQIP placeholder
     const lqipBuffer = await image

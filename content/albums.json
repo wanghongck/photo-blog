@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "slug": "emei-shan",
+    "title": "峨眉山",
+    "description": "山间光影记录",
+    "cover": "photos/2026/05/emei-shan.jpg",
+    "type": "travel"
+  }
+]

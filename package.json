@@ -1,31 +1,17 @@
 {
-  "name": "jiaofu",
-  "version": "0.1.0",
-  "private": true,
+  "name": "photo-blog",
+  "version": "1.0.0",
+  "description": "纯静态个人摄影博客：多尺寸 WebP/JPEG 图片管线 + 拍摄参数展示 + 胶片复古展示层",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/optimize-images.mjs && next build",
-    "optimize": "node scripts/optimize-images.mjs",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
   },
-  "allowScripts": {
-    "sharp": true
-  },
+  "keywords": ["photo-blog", "static-site", "exif", "photography"],
+  "license": "MIT",
   "dependencies": {
-    "next": "16.2.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "sharp": "^0.35.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "exif-reader": "^2.0.3",
+    "sharp": "^0.35.6"
   }
 }

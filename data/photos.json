@@ -1,0 +1,46 @@
+{
+  "site": {
+    "title": "拾光 · 摄影集",
+    "subtitle": "胶片复古风 · 拍立得瀑布流 · 书信体排版",
+    "author": "摄影者",
+    "description": "一个从零搭建的纯静态个人摄影博客，保留拍摄参数展示。"
+  },
+  "photos": [
+    {
+      "slug": "emei-shan",
+      "title": "峨眉山云海",
+      "image": "emei-shan.jpg",
+      "date": "2026-05-18",
+      "location": "四川 · 峨眉山",
+      "story": "清晨五点半登上金顶，云层还没散，风把水汽一层层推过山脊。等了四十分钟，太阳刚从云缝里透出来，我先按下了快门。\n\n十二月的寒气和五月的暖风，都在这一刻的天光里。",
+      "album": "mountains",
+      "camera": "Nikon Z6",
+      "lens": "NIKKOR Z 24-70mm f/4 S"
+    },
+    {
+      "slug": "DSC_1346",
+      "title": "傍晚的街角",
+      "image": "DSC_1346.jpg",
+      "date": "2026-11-06",
+      "location": "广东 · 珠海",
+      "story": "下班路上拐进小巷，夕阳正好落在对面楼的外墙上。\n\n这种颜色一年里遇不到几次，值一整天的路。",
+      "album": "street",
+      "camera": "Sony A7C II",
+      "lens": "FE 35mm F1.8"
+    }
+  ],
+  "albums": [
+    {
+      "slug": "mountains",
+      "title": "山与云",
+      "description": "高处的光线、云海与漫长的等待。",
+      "cover": "emei-shan.jpg"
+    },
+    {
+      "slug": "street",
+      "title": "街头",
+      "description": "日常里的偶然与光。",
+      "cover": "DSC_1346.jpg"
+    }
+  ]
+}

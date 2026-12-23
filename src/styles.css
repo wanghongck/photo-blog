@@ -1,0 +1,174 @@
+:root {
+  --ink: #2b2420;
+  --ink-soft: #6b5f55;
+  --paper: #f4efe6;
+  --paper-glass: #fbf8f1;
+  --accent: #9a3b2e;
+  --line: rgba(43, 36, 32, 0.14);
+  --shadow: 0 10px 30px rgba(43, 36, 32, 0.12);
+  --sepia: sepia(0.38) saturate(0.82) contrast(0.96);
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --hand: "Long Cang", "Kaiti SC", "KaiTi", cursive;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 暗房噪点与渐晕 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 250, 240, 0.55), transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(80, 55, 40, 0.22), transparent 70%);
+  opacity: 0.9;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.brand-mark { font-size: 1.6rem; letter-spacing: 0.15em; font-weight: 700; }
+.brand-sub { font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.08em; }
+
+.site-header nav { display: flex; gap: 1.2rem; font-size: 0.95rem; }
+.site-header nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.site-header nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+main { flex: 1; width: min(1280px, 100%); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 3rem; }
+
+.intro { text-align: center; margin-bottom: 2.2rem; }
+.intro h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.4rem; letter-spacing: 0.1em; }
+.intro p { color: var(--ink-soft); margin: 0.2rem 0; }
+
+/* 瀑布流 */
+.masonry { columns: 3 300px; column-gap: 1.6rem; }
+.card {
+  display: block;
+  break-inside: avoid;
+  margin: 0 0 1.6rem;
+  background: var(--paper-glass);
+  text-decoration: none;
+  color: inherit;
+  padding: 0.8rem 0.8rem 1rem;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+  filter: var(--sepia);
+}
+.card:nth-child(3n+1) { --tilt: -1.1deg; }
+.card:nth-child(3n+2) { --tilt: 0.9deg; }
+.card:nth-child(3n) { --tilt: -0.4deg; }
+.card:nth-child(5n) { --tilt: 1.3deg; }
+.card:hover { transform: rotate(0deg) scale(1.02); filter: none; box-shadow: 0 16px 40px rgba(43, 36, 32, 0.2); }
+.card-photo { background-size: cover; background-position: center; overflow: hidden; }
+.card-photo img { display: block; width: 100%; height: auto; }
+.card-body { padding-top: 0.7rem; }
+.card-body h3 { margin: 0 0 0.2rem; font-size: 1.05rem; letter-spacing: 0.04em; }
+.card-meta { margin: 0; font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.03em; }
+
+/* 专题网格 */
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; }
+.album-card { display: block; text-decoration: none; color: inherit; background: var(--paper-glass); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 0.8rem; }
+.album-cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.album-card h3 { margin: 0.7rem 0 0.2rem; font-size: 1.1rem; }
+.album-card p { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
+
+/* 详情页 */
+.back { display: inline-block; font-size: 0.86rem; color: var(--accent); text-decoration: none; margin-bottom: 0.8rem; }
+.back:hover { text-decoration: underline; }
+.photo-detail { max-width: 920px; margin: 0 auto; }
+.photo-detail h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.2rem 0 0.3rem; letter-spacing: 0.06em; }
+.detail-meta { color: var(--ink-soft); margin: 0 0 1.6rem; font-size: 0.9rem; }
+
+figure { margin: 0 0 1.8rem; }
+.detail-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1b1613;
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.params { background: var(--paper-glass); border: 1px solid var(--line); padding: 1.1rem 1.4rem; margin-bottom: 1.8rem; }
+.params h2 { font-size: 1.05rem; margin: 0 0 0.8rem; letter-spacing: 0.1em; color: var(--ink-soft); font-weight: 600; }
+.exif { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.5rem 1.4rem; margin: 0; }
+.exif-row { display: flex; justify-content: space-between; gap: 0.6rem; border-bottom: 1px dashed var(--line); padding: 0.35rem 0; font-size: 0.9rem; }
+.exif-row dt { color: var(--ink-soft); }
+.exif-row dd { margin: 0; font-weight: 600; }
+.no-exif { color: var(--ink-soft); margin: 0; font-size: 0.9rem; }
+
+/* 书信体 */
+.letter {
+  background:
+    linear-gradient(var(--paper-glass), var(--paper-glass)) padding-box,
+    transparent;
+  border: 1px solid var(--line);
+  padding: 1.6rem 2rem 1.4rem 2.6rem;
+  position: relative;
+  line-height: 2;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(43, 36, 32, 0.09) 32px);
+  background-color: var(--paper-glass);
+  font-size: 1.02rem;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(154, 59, 46, 0.35);
+}
+.letter p { margin: 0 0 0.9rem; white-space: pre-wrap; }
+.letter-salutation { font-family: var(--hand); font-size: 1.15rem; }
+.letter-sign { text-align: right; font-family: var(--hand); font-size: 1.15rem; margin-top: 0.6rem; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.2rem; text-align: center; color: var(--ink-soft); font-size: 0.82rem; }
+.site-footer p { margin: 0.2rem 0; }
+.footer-hint { letter-spacing: 0.06em; opacity: 0.8; }
+
+@media (max-width: 700px) {
+  .masonry { columns: 1; }
+  .exif { grid-template-columns: 1fr; }
+  .letter { padding: 1.2rem 1.2rem 1rem 1.8rem; }
+}
